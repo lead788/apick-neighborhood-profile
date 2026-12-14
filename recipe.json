@@ -1,0 +1,79 @@
+{
+  "id": "apick-neighborhood-profile",
+  "bin": "neighborhood-profile",
+  "title": "입지 주변 시설 프로필",
+  "description": "주소 주변 반경 안의 편의점·지하철역 등 시설 수와 가장 가까운 곳을 표로 정리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "radius",
+      "help": "반경(m)",
+      "default": "800"
+    },
+    {
+      "name": "categories",
+      "help": "카테고리(쉼표 구분)",
+      "default": "편의점,지하철역"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/geo_neighborhood",
+      "params": {
+        "address": "{input}",
+        "radius": "{opt.radius}",
+        "categories": "{opt.categories}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "카테고리",
+      "path": [
+        "name"
+      ]
+    },
+    {
+      "name": "시설 수",
+      "path": [
+        "count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "평균 거리(m)",
+      "path": [
+        "averageDistanceM"
+      ]
+    },
+    {
+      "name": "최근접 시설",
+      "path": [
+        "nearest.0.name"
+      ]
+    },
+    {
+      "name": "최근접 거리(m)",
+      "path": [
+        "nearest.0.distanceM"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "categories"
+    ]
+  },
+  "summary": [
+    {
+      "type": "sum",
+      "col": "시설 수",
+      "title": "시설 합계"
+    }
+  ]
+}

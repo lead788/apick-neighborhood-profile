@@ -1,0 +1,76 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "서울특별시 강남구 역삼동 808"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/geo_neighborhood": {
+      "center": {
+        "x": 127.02,
+        "y": 37.5
+      },
+      "label": "역삼동",
+      "radius": 800,
+      "categories": [
+        {
+          "name": "편의점",
+          "count": 6,
+          "nearest": [
+            {
+              "name": "예시편의점 역삼점",
+              "distanceM": 33.9
+            }
+          ],
+          "averageDistanceM": 210.4
+        },
+        {
+          "name": "지하철역",
+          "count": 2,
+          "nearest": [
+            {
+              "name": "강남역",
+              "distanceM": 301.2
+            }
+          ],
+          "averageDistanceM": 350.2
+        }
+      ],
+      "cost": 40
+    }
+  },
+  "expect": {
+    "카테고리": "편의점",
+    "시설 수": 6,
+    "최근접 시설": "예시편의점 역삼점"
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울특별시 강남구 역삼동 808",
+      "카테고리": "편의점",
+      "시설 수": 6,
+      "평균 거리(m)": 210.4,
+      "최근접 시설": "예시편의점 역삼점",
+      "최근접 거리(m)": 33.9,
+      "처리상태": "완료"
+    },
+    {
+      "입력값": "서울특별시 강남구 역삼동 808",
+      "카테고리": "지하철역",
+      "시설 수": 2,
+      "평균 거리(m)": 350.2,
+      "최근접 시설": "강남역",
+      "최근접 거리(m)": 301.2,
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/geo_neighborhood"
+  ],
+  "expectedFirstParams": {
+    "address": "서울특별시 강남구 역삼동 808",
+    "radius": "800",
+    "categories": "편의점,지하철역"
+  }
+}
