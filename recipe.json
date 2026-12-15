@@ -28,6 +28,9 @@
         "address": "{input}",
         "radius": "{opt.radius}",
         "categories": "{opt.categories}"
+      },
+      "splitParams": {
+        "categories": ","
       }
     }
   ],

@@ -71,6 +71,6 @@
   "expectedFirstParams": {
     "address": "서울특별시 강남구 역삼동 808",
     "radius": "800",
-    "categories": "편의점,지하철역"
+    "categories": "편의점\n지하철역"
   }
 }
